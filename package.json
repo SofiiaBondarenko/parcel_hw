@@ -1,0 +1,25 @@
+{
+  "name": "parcel_hw",
+  "version": "1.0.0",
+  "description": "",
+  "browserslist": "> 0.5%, last 2 versions, not dead",
+"scripts": {
+  "start": "parcel src/index.html",
+  "build": "parcel build src/index.html"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SofiiaBondarenko/parcel_hw.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SofiiaBondarenko/parcel_hw/issues"
+  },
+  "homepage": "https://github.com/SofiiaBondarenko/parcel_hw#readme",
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  }
+}
