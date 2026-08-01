@@ -1,0 +1,1 @@
+{"mappings":"AAAA;;;;;AAIA","sources":["src/style.css"],"sourcesContent":["h1{\n    font-size: 50px;\n    color: slateblue;\n}\np{\n    color: brown;\n}"],"names":[],"version":3,"file":"parcel_hw.2cdaf7bc.css.map","sourceRoot":"/__parcel_source_root/"}
