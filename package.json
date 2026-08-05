@@ -8,7 +8,6 @@
     "build": "parcel build src/index.html --public-url /parcel_hw/",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
-
   },
   "repository": {
     "type": "git",
@@ -21,11 +20,12 @@
   "bugs": {
     "url": "https://github.com/SofiiaBondarenko/parcel_hw/issues"
   },
-  "homepage": "https://github.com/SofiiaBondarenko/parcel_hw#readme",
+  "homepage": "https://sofiiabondarenko.github.io/parcel_hw",
   "devDependencies": {
     "parcel": "^2.16.4"
   },
   "dependencies": {
-    "gh-pages": "^6.3.0"
+    "gh-pages": "^6.3.0",
+    "handlebars": "^4.7.9"
   }
 }
