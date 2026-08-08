@@ -22,7 +22,9 @@
   },
   "homepage": "https://sofiiabondarenko.github.io/parcel_hw",
   "devDependencies": {
-    "parcel": "^2.16.4"
+    "parcel": "^2.16.4",
+    "parcel-transformer-handlebars": "^1.0.0",
+    "parcel-transformer-hbs": "^1.0.4"
   },
   "dependencies": {
     "gh-pages": "^6.3.0",
