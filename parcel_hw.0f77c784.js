@@ -716,14 +716,23 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 },{}],"2R06K":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 var _dataJs = require("../data.js");
-var _productCardsHbs = require("./templates/product-cards.hbs");
-var _productCardsHbsDefault = parcelHelpers.interopDefault(_productCardsHbs);
+var _templateHbs = require("./template.hbs");
+var _templateHbsDefault = parcelHelpers.interopDefault(_templateHbs);
 console.log('hello world');
-const productsListRef = document.querySelector('.js-products-list');
-const markup = (0, _productCardsHbsDefault.default)((0, _dataJs.products));
-productsListRef.innerHTML = markup;
+const containerRef = document.querySelector('.js-container');
+const searchInputRef = document.querySelector('#search-input');
+function renderProducts(productsArray) {
+    const markup = (0, _templateHbsDefault.default)(productsArray);
+    containerRef.innerHTML = markup;
+}
+renderProducts((0, _dataJs.products));
+searchInputRef.addEventListener('input', (event)=>{
+    const query = event.target.value.toLowerCase().trim();
+    const filteredProducts = (0, _dataJs.products).filter((product)=>product.name.toLowerCase().includes(query));
+    renderProducts(filteredProducts);
+});
 
-},{"../data.js":"fFIED","./templates/product-cards.hbs":"h7f5h","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"fFIED":[function(require,module,exports,__globalThis) {
+},{"../data.js":"fFIED","./template.hbs":"hkzEc","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"fFIED":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "products", ()=>products);
@@ -778,7 +787,7 @@ exports.export = function(dest, destName, get) {
     });
 };
 
-},{}],"h7f5h":[function(require,module,exports,__globalThis) {
+},{}],"hkzEc":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _handlebars = require("handlebars");
@@ -789,49 +798,49 @@ const templateFunction = (0, _handlebarsDefault.default).template({
             if (Object.prototype.hasOwnProperty.call(parent, propertyName)) return parent[propertyName];
             return undefined;
         };
-        return "<li class=\"product-card\">\n    <h2>" + alias4((helper = (helper = lookupProperty(helpers, "name") || (depth0 != null ? lookupProperty(depth0, "name") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
+        return "    <li class=\"product-item\">\n        <h2 class=\"name\">" + alias4((helper = (helper = lookupProperty(helpers, "name") || (depth0 != null ? lookupProperty(depth0, "name") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
             "name": "name",
             "hash": {},
             "data": data,
             "loc": {
                 "start": {
-                    "line": 3,
-                    "column": 8
+                    "line": 4,
+                    "column": 25
                 },
                 "end": {
-                    "line": 3,
-                    "column": 16
+                    "line": 4,
+                    "column": 33
                 }
             }
-        }) : helper)) + '</h2>\n    <p class="price">\u0426\u0456\u043D\u0430: $' + alias4((helper = (helper = lookupProperty(helpers, "price") || (depth0 != null ? lookupProperty(depth0, "price") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
+        }) : helper)) + "</h2>\n        <p class=\"price\">Price: $" + alias4((helper = (helper = lookupProperty(helpers, "price") || (depth0 != null ? lookupProperty(depth0, "price") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
             "name": "price",
             "hash": {},
             "data": data,
             "loc": {
                 "start": {
-                    "line": 4,
-                    "column": 28
-                },
-                "end": {
-                    "line": 4,
-                    "column": 37
-                }
-            }
-        }) : helper)) + "</p>\n    <p class=\"description\">" + alias4((helper = (helper = lookupProperty(helpers, "description") || (depth0 != null ? lookupProperty(depth0, "description") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
-            "name": "description",
-            "hash": {},
-            "data": data,
-            "loc": {
-                "start": {
                     "line": 5,
-                    "column": 27
+                    "column": 33
                 },
                 "end": {
                     "line": 5,
                     "column": 42
                 }
             }
-        }) : helper)) + "</p>\n</li>\n";
+        }) : helper)) + "</p>\n        <p class=\"description\">" + alias4((helper = (helper = lookupProperty(helpers, "description") || (depth0 != null ? lookupProperty(depth0, "description") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
+            "name": "description",
+            "hash": {},
+            "data": data,
+            "loc": {
+                "start": {
+                    "line": 6,
+                    "column": 31
+                },
+                "end": {
+                    "line": 6,
+                    "column": 46
+                }
+            }
+        }) : helper)) + "</p>\n    </li>\n";
     },
     "compiler": [
         8,
@@ -842,7 +851,7 @@ const templateFunction = (0, _handlebarsDefault.default).template({
             if (Object.prototype.hasOwnProperty.call(parent, propertyName)) return parent[propertyName];
             return undefined;
         };
-        return (stack1 = lookupProperty(helpers, "each").call(depth0 != null ? depth0 : container.nullContext || {}, depth0, {
+        return "<ul class=\"product-list\">\n" + ((stack1 = lookupProperty(helpers, "each").call(depth0 != null ? depth0 : container.nullContext || {}, depth0, {
             "name": "each",
             "hash": {},
             "fn": container.program(0, data, 0),
@@ -850,15 +859,15 @@ const templateFunction = (0, _handlebarsDefault.default).template({
             "data": data,
             "loc": {
                 "start": {
-                    "line": 1,
-                    "column": 0
+                    "line": 2,
+                    "column": 4
                 },
                 "end": {
-                    "line": 7,
-                    "column": 9
+                    "line": 8,
+                    "column": 13
                 }
             }
-        })) != null ? stack1 : "";
+        })) != null ? stack1 : "") + "</ul>";
     },
     "useData": true
 });
